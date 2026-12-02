@@ -88,8 +88,8 @@ sudo install -D -m 644 /var/www/portfolio-src/_deploy/status/write_status.py /us
 sudo cp /var/www/portfolio-src/_deploy/status/example-config.json /etc/portfolio-status.json
 ```
 
-Dann `/etc/portfolio-status.json` anpassen (welche Adressen geprüft werden, welche Dateien
-das letzte Backup und den letzten Update-Lauf markieren) und starten:
+Dann `/etc/portfolio-status.json` anpassen (welche Adressen geprüft werden, welcher Minecraft-Server,
+welche Dateien das letzte Backup und den letzten Update-Lauf markieren) und starten:
 
 ```bash
 sudo systemctl enable --now portfolio-status.timer
