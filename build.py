@@ -285,7 +285,8 @@ def subset_font(text, path=FONT):
     opts = subset.Options()
     opts.flavor = "woff2"
     opts.layout_features = ["kern", "liga", "calt", "tnum", "lnum"]
-    opts.name_IDs = [1, 2]
+    # 0, 13 and 14 are copyright, licence and licence URL: the OFL requires them to stay with the font
+    opts.name_IDs = [0, 1, 2, 13, 14]
     opts.notdef_outline = True
     f = TTFont(path)
     s = subset.Subsetter(opts)
@@ -675,6 +676,11 @@ def main():
         (DIST / "cv").mkdir()
         for pdf in cvdir.glob("*.pdf"):
             shutil.copy(pdf, DIST / "cv" / pdf.name)
+
+    # The OFL wants its text shipped with the fonts; the privacy page links here
+    (DIST / "lizenzen").mkdir()
+    for lic in ("OFL-BricolageGrotesque.txt", "OFL-JetBrainsMono.txt"):
+        shutil.copy(SRC / "assets/fonts" / lic, DIST / "lizenzen" / lic)
 
     sitemap(pages, updated)
     (DIST / "robots.txt").write_text(f"User-agent: *\nAllow: /\nDisallow: /404.html\nDisallow: /en/404.html\n\nSitemap: {BASE}/sitemap.xml\n")

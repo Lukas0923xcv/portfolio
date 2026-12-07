@@ -114,6 +114,12 @@ only you have: a photo, a fact, access to the server or an account. `[ ] SERVER`
 - [x] `/.well-known/security.txt`, renewed with every build.
 - [x] E-mail address assembled by JavaScript; without JavaScript it reads "lukas.dalloz [at] proton.me".
 - [x] "Impressum und Datenschutz" page in both languages.
+- [x] Privacy page (Dec 2026): names Proton AG as mail host and CrowdSec, which reports attacking IPs to CrowdSec SAS in France by default. Adds the EDÖB, the GDPR basis for EU visitors, and a line that the site is not run by the TF Bern.
+- [x] Fonts keep their copyright and licence after subsetting (name IDs 0, 13, 14), and the OFL texts are published under `/lizenzen/`. The OFL requires both.
+- [ ] YOU: check that CrowdSec still shares with the Central API (`cscli capi status`). If you turned that off, delete the sentence about CrowdSec SAS in `src/pages/datenschutz.html`.
+- [ ] YOU: check how long nginx and Nginx Proxy Manager keep access logs (`/etc/logrotate.d/`). The page says "nach einigen Wochen"; put the real number in if you like.
+- [ ] YOU: if server-lukas.com is ever proxied through Cloudflare (orange cloud), Cloudflare must be named on the privacy page.
+- [ ] YOU: written OK from your Berufsbildner for what the site says about TF Bern systems (firewall cluster, ASK, network plan).
 - [x] Screenshots checked: hostnames are blurred; only the default username "admin" is visible.
 - [x] `server_tokens off` in the nginx config.
 

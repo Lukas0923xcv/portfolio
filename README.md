@@ -15,8 +15,9 @@ meines Homelabs, hinter Nginx Proxy Manager.
   und die Lebenslauf-PDFs.
 - `build.py` – baut `dist/`: Seiten in beiden Sprachen (`/` und `/en/`), gemeinsamer Kopf und
   Fuss, Bilder in mehreren Grössen als AVIF und WebP, Schrift auf die verwendeten Zeichen
-  gekürzt, Dateinamen mit Hash, Vorschaubilder für geteilte Links, Sitemap, `robots.txt`,
-  `security.txt`, gzip- und Brotli-Dateien.
+  gekürzt (Copyright und Lizenz bleiben in der Datei), Dateinamen mit Hash, Vorschaubilder für
+  geteilte Links, Sitemap, `robots.txt`, `security.txt`, die Lizenztexte der Schriften unter
+  `/lizenzen/`, gzip- und Brotli-Dateien.
 - `tools/` – Prüfungen (`check.py`, `test-site.mjs`) und der Lebenslauf (`cv.html`, `make-cv.mjs`).
 - `deploy/` – Deploy-Skript, nginx-Konfiguration, systemd-Timer und das Skript für `status.json`.
 - `IMPROVEMENTS.md` – Liste mit Verbesserungen und ihrem Stand.
