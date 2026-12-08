@@ -76,7 +76,6 @@ await open({ ...views.desktop, javaScriptEnabled: false }, "/en/", async page =>
   const mail = await page.textContent(".contact .big");
   if (!/lukas\.dalloz \[at\] proton\.me/.test(mail)) fail(`no JS: e-mail fallback is "${mail}"`);
   if (!(await page.textContent("#projects-h")).includes("Work")) fail("no JS: English page not in English");
-  if (await page.isVisible(".chips")) fail("no JS: filter buttons shown although they cannot work");
 });
 console.log("no-JS: checked");
 
@@ -109,12 +108,6 @@ await open({ ...views.desktop, colorScheme: "light" }, "/", async page => {
   if (await bg() !== "rgb(14, 15, 12)") fail("theme: button does not switch to dark");
   await page.reload();
   if (await bg() !== "rgb(14, 15, 12)") fail("theme: choice not kept after reload");
-});
-await open(views.desktop, "/", async page => {
-  await page.click('.chip[data-filter="hw"]');
-  const shown = await page.$$eval(".prow", rs => rs.filter(r => !r.hidden).length);
-  if (shown !== 1) fail(`filter: Hardware shows ${shown} projects, expected 1`);
-  if (!(await page.textContent("[data-count]")).startsWith("01 / 05")) fail("filter: counter not updated");
 });
 console.log("theme: checked");
 

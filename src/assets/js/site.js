@@ -64,22 +64,6 @@
     });
   }
 
-  // ---------- Project filter (start page). Without JavaScript every project is listed. ----------
-  const chips = [...document.querySelectorAll(".chip[data-filter]")];
-  const rows = [...document.querySelectorAll(".prow[data-cat]")];
-  const count = document.querySelector("[data-count]");
-  if (chips.length && rows.length) {
-    chips[0].parentElement.hidden = false;
-    const pad = n => String(n).padStart(2, "0");
-    chips.forEach(c => c.addEventListener("click", () => {
-      const f = c.dataset.filter;
-      chips.forEach(o => o.setAttribute("aria-pressed", String(o === c)));
-      let shown = 0;
-      rows.forEach(r => { const on = f === "all" || r.dataset.cat === f; r.hidden = !on; if (on) shown++; });
-      if (count) count.textContent = `${pad(shown)} / ${pad(rows.length)} ${de ? "routen" : "routes"}`;
-    }));
-  }
-
   // ---------- Live lab status, written every few minutes by deploy/status/write_status.py ----------
   const fmt = iso => new Date(iso).toLocaleDateString(de ? "de-CH" : "en-GB", { day: "numeric", month: "short" });
   fetch("/status.json", { cache: "no-store" })
