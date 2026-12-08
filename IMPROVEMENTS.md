@@ -24,8 +24,7 @@ only you have: a photo, a fact, access to the server or an account. `[ ] SERVER`
 - [ ] YOU: real screenshot of the messenger (Element with a test chat).
 - [x] ASK Desktop page: screenshot of a running task (task list, steer or stop). Cropped to the chat; the sidebar with
   project names, the folder path and the taskbar are left out.
-- [ ] YOU: screenshot of the «Dateien: 1 geändert · 2 neu» undo bar for the ASK Desktop page. Replace the second
-  `.shot-ph` placeholder in `src/pages/projekte/ask-desktop.html`.
+- [x] Screenshot of the undo bar on the ASK Desktop page (demo folder, no school content).
 - [x] "Was ich anders machen würde" on every project page. Written from the problems each page already describes; check they say what you would say.
 - [x] "Meine Rolle" on the two AI-assisted projects, with one concrete decision each.
 - [x] GitHub link on the passkey and Netzwächter cards.
