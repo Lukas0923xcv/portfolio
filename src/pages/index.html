@@ -54,16 +54,14 @@
       </div>
       <div class="chips" role="group" aria-label="Projekte nach Bereich filtern" data-aria-en="Filter projects by area" hidden>
         <button class="chip" type="button" data-filter="all" aria-pressed="true" data-en="All">Alle</button>
-        <button class="chip" type="button" data-filter="net" aria-pressed="false" data-en="Network">Netzwerk</button>
         <button class="chip" type="button" data-filter="sec" aria-pressed="false" data-en="Security">Sicherheit</button>
-        <button class="chip" type="button" data-filter="auto" aria-pressed="false">Automation</button>
         <button class="chip" type="button" data-filter="plat" aria-pressed="false" data-en="Platform">Plattform</button>
         <button class="chip" type="button" data-filter="hw" aria-pressed="false">Hardware</button>
       </div>
     </div>
 
     <div class="routes">
-      <p class="routes-head"><span data-en="dest / project">dest / projekt</span><span data-count aria-live="polite" data-en="08 / 08 routes">08 / 08 routen</span></p>
+      <p class="routes-head"><span data-en="dest / project">dest / projekt</span><span data-count aria-live="polite" data-en="05 / 05 routes">05 / 05 routen</span></p>
       <ol class="prows">
         <li class="prow" data-cat="hw">
           <span class="no">01</span>
@@ -110,58 +108,14 @@
             <dl>
               <div><dt data-en="why">warum</dt><dd data-en="Started in 2025 out of curiosity, as a place to try things. Today family and friends use its services every day, so it has to be reliable.">Angefangen 2025 aus Interesse, als Ort zum Ausprobieren. Heute nutzen Familie und Freunde die Dienste täglich, darum muss es zuverlässig laufen.</dd></div>
               <div><dt data-en="how">umsetzung</dt><dd data-en="A Proxmox host with TrueNAS storage (four disks in RAIDZ1). Public services run in a separate DMZ behind a reverse proxy, Authentik and CrowdSec. Updates run through Ansible, Pulse watches everything, and backups go to storage daily and off-site, encrypted, every week.">Ein Proxmox-Host mit TrueNAS-Speicher (vier Disks im RAIDZ1). Öffentliche Dienste laufen in einer abgetrennten DMZ hinter Reverse Proxy, Authentik und CrowdSec. Updates laufen über Ansible, Pulse überwacht alles, Backups gehen täglich auf den Speicher und wöchentlich verschlüsselt ausser Haus.</dd></div>
-              <div><dt data-en="status">stand</dt><dd data-en="Running daily. Since November 2026 a dedicated OPNsense handles the firewall.">Täglich in Betrieb. Seit November 2026 übernimmt eine eigene OPNsense die Firewall.</dd></div>
+              <div><dt>firewall</dt><dd data-en="Since November 2026 a dedicated OPNsense replaces the virtual pfSense. LAN and DMZ arrive as VLANs over a trunk, and the gateways sit on a virtual IP so a second device for high availability can be added later.">Seit November 2026 ersetzt eine eigene OPNsense die virtuelle pfSense. LAN und DMZ kommen als VLANs über einen Trunk, die Gateways liegen auf einer virtuellen IP, damit später ein zweites Gerät für Hochverfügbarkeit dazukommen kann.</dd></div>
+              <div><dt data-en="status">stand</dt><dd data-en="Running daily. Next: a separate network for IoT devices that may only reach the internet.">Täglich in Betrieb. Als Nächstes: ein eigenes Netz für IoT-Geräte, das nur ins Internet darf.</dd></div>
             </dl>
             <p class="pcase"><a href="projekte/homelab.html" data-en="Read the full case study">Ganze Fallstudie lesen</a></p>
           </details>
         </li>
-        <li class="prow" data-cat="auto">
-          <span class="no">04</span>
-          <div><h3>NetBox × Ansible EDA</h3><p class="pstack">NetBox · Ansible EDA · Python</p></div>
-          <p class="pdesc" data-en="Webhooks from NetBox trigger a rulebook; Python scripts set switch ports and keep the inventory in sync.">Webhooks aus NetBox lösen ein Rulebook aus; Python-Skripte setzen Switch-Ports und synchronisieren das Inventar.</p>
-          <span class="pctx" data-en="Automation · apprenticeship">Automation · Lehre</span>
-          <span></span>
-          <details class="pmore">
-            <summary><span data-en="Details">Details</span><span class="vh">: NetBox × Ansible EDA</span></summary>
-            <dl>
-              <div><dt data-en="goal">ziel</dt><dd data-en="Whatever changes in NetBox should reach the switches without manual work, and NetBox should stay accurate.">Was in NetBox geändert wird, soll ohne Handarbeit auf den Switches ankommen, und NetBox soll stimmen.</dd></div>
-              <div><dt data-en="how">umsetzung</dt><dd data-en="A webhook from NetBox starts a rulebook in Ansible Event-Driven Automation. It calls Python scripts that change the switch port and reconcile the inventory.">Ein Webhook aus NetBox startet ein Rulebook in Ansible Event-Driven Automation. Das ruft Python-Skripte auf, die den Switch-Port anpassen und das Inventar abgleichen.</dd></div>
-              <div><dt data-en="context">rahmen</dt><dd data-en="A project in my apprenticeship. Details of the network stay out of this page.">Projekt in meiner Lehre. Details zum Netz nenne ich hier bewusst nicht.</dd></div>
-            </dl>
-          </details>
-        </li>
-        <li class="prow" data-cat="net">
-          <span class="no">05</span>
-          <div><h3 data-en="Firewall operations">Firewall-Betrieb</h3><p class="pstack" data-en="high availability · rules · updates">Hochverfügbarkeit · Regeln · Updates</p></div>
-          <p class="pdesc" data-en="Helping to run redundant firewalls in my apprenticeship: if one fails, the other takes over.">Mitarbeit im Betrieb redundanter Firewalls in meiner Lehre: Fällt eine aus, übernimmt die andere.</p>
-          <span class="pctx" data-en="Network · apprenticeship">Netzwerk · Lehre</span>
-          <span></span>
-          <details class="pmore">
-            <summary><span data-en="Details">Details</span><span class="vh" data-en=": Firewall operations">: Firewall-Betrieb</span></summary>
-            <dl>
-              <div><dt data-en="how">umsetzung</dt><dd data-en="Day-to-day work: maintaining rules, installing updates and checking that failover works cleanly.">Arbeit im Alltag: Regeln pflegen, Updates einspielen und prüfen, ob die Übernahme im Fehlerfall sauber klappt.</dd></div>
-              <div><dt data-en="context">rahmen</dt><dd data-en="Part of my apprenticeship. Vendor, setup and details of the network stay out of this page.">Teil meiner Lehre. Hersteller, Aufbau und Details des Netzes nenne ich hier bewusst nicht.</dd></div>
-            </dl>
-          </details>
-        </li>
-        <li class="prow" data-cat="net">
-          <span class="no">06</span>
-          <div><h3 data-en="OPNsense firewall">OPNsense-Firewall</h3><p class="pstack">OPNsense · VLAN · DMZ</p></div>
-          <p class="pdesc" data-en="A dedicated OPNsense for the homelab with separate networks for LAN and DMZ. Replaced the virtual pfSense in November 2026.">Eigene OPNsense fürs Homelab mit getrennten Netzen für LAN und DMZ. Hat im November 2026 die virtuelle pfSense abgelöst.</p>
-          <span class="pctx" data-en="Network · personal">Netzwerk · privat</span>
-          <span></span>
-          <details class="pmore">
-            <summary><span data-en="Details">Details</span><span class="vh" data-en=": OPNsense firewall">: OPNsense-Firewall</span></summary>
-            <dl>
-              <div><dt data-en="why">warum</dt><dd data-en="Until now the firewall ran as a virtual pfSense on the Proxmox host. Now a dedicated OPNsense does the job.">Bisher lief die Firewall als virtuelle pfSense auf dem Proxmox-Host. Jetzt übernimmt eine eigene OPNsense diese Aufgabe.</dd></div>
-              <div><dt data-en="how">umsetzung</dt><dd data-en="LAN and DMZ arrive as VLANs over a trunk, and the existing subnets stayed the same so the move needed no changes to the services. The gateways sit on a virtual IP from the start, so a second device for high availability can be added later.">LAN und DMZ kommen als VLANs über einen Trunk, die bisherigen Subnetze blieben gleich, damit der Umzug ohne Umbau der Dienste ging. Die Gateways liegen von Anfang an auf einer virtuellen IP, damit später ein zweites Gerät für Hochverfügbarkeit dazukommen kann.</dd></div>
-              <div><dt data-en="status">stand</dt><dd data-en="Since November 2026 the whole network runs through the OPNsense, the pfSense is switched off.">Seit November 2026 läuft das ganze Netz über die OPNsense, die pfSense ist abgeschaltet.</dd></div>
-              <div><dt data-en="next">als nächstes</dt><dd data-en="A second factor for the web interface, and a separate network for IoT devices that may only reach the internet.">Ein zweiter Faktor für das Web-Interface und ein eigenes Netz für IoT-Geräte, das nur ins Internet darf.</dd></div>
-            </dl>
-          </details>
-        </li>
         <li class="prow" data-cat="plat">
-          <span class="no">07</span>
+          <span class="no">04</span>
           <div><h3><a href="projekte/ask-desktop.html">ASK Desktop</a></h3><p class="pstack">Tauri · Rust · React</p></div>
           <p class="pdesc" data-en="An agent app that uses the language model of my training company and works on files on the laptop by itself.">Eine Agent-App, die mit dem Sprachmodell meines Lehrbetriebs selbständig mit Dateien auf dem Laptop arbeitet.</p>
           <span class="pctx" data-en="Platform · apprenticeship">Plattform · Lehre</span>
@@ -177,7 +131,7 @@
           </details>
         </li>
         <li class="prow" data-cat="plat">
-          <span class="no">08</span>
+          <span class="no">05</span>
           <div><h3><a href="projekte/messenger.html" data-en="Self-hosted messenger">Eigener Messenger</a></h3><p class="pstack">Matrix Synapse · Element</p></div>
           <p class="pdesc" data-en="My own chat server, from planning and the test concept to documentation and test report.">Ein eigener Chat-Server, von der Planung über das Testkonzept bis zu Dokumentation und Testprotokoll.</p>
           <span class="pctx" data-en="Platform · school">Plattform · Schule</span>
