@@ -1,9 +1,9 @@
 <!--meta
 {
- "title_de": "KI-Plattform und ASK Desktop, Lukas Dalloz",
- "title_en": "AI platform and ASK Desktop, Lukas Dalloz",
- "desc_de": "Lehrprojekt: Betrieb der KI-Plattform ASK und ASK Desktop, eine Agent-App, die mit dem Sprachmodell der Schule selbständig in einem Ordner auf dem Laptop arbeitet.",
- "desc_en": "Apprenticeship project: running the AI platform ASK, and ASK Desktop, an agent app that uses the school's language model to work in a folder on the laptop by itself.",
+ "title_de": "ASK Desktop, Lukas Dalloz",
+ "title_en": "ASK Desktop, Lukas Dalloz",
+ "desc_de": "Lehrprojekt: ASK Desktop, eine Agent-App, die mit dem Sprachmodell meines Lehrbetriebs selbständig in einem Ordner auf dem Laptop arbeitet.",
+ "desc_en": "Apprenticeship project: ASK Desktop, an agent app that uses the language model of my training company to work in a folder on the laptop by itself.",
  "type": "project",
  "slug": "ask-desktop",
  "order": 5,
@@ -15,13 +15,13 @@
 
 
   <div class="case-hero">
-    <h1 data-en="AI platform and ASK Desktop">KI-Plattform und ASK Desktop</h1>
-    <p class="lead" data-en="I look after ASK, the school's AI platform based on OpenWebUI. On top of it I'm building ASK Desktop, a harness that turns the chat into an agent: it works in a folder on the laptop, runs code, checks its results and can undo every task.">Ich betreue ASK, die KI-Plattform der Schule auf Basis von OpenWebUI. Darauf baue ich ASK Desktop, einen Harness, der aus dem Chat einen Agenten macht: Er arbeitet in einem Ordner auf dem Laptop, führt Code aus, prüft seine Ergebnisse und kann jeden Auftrag rückgängig machen.</p>
+    <h1>ASK Desktop</h1>
+    <p class="lead" data-en="ASK Desktop is a harness that turns the chat of the AI platform ASK into an agent: it works in a folder on the laptop, runs code, checks its results and can undo every task.">ASK Desktop ist ein Harness, der aus dem Chat der KI-Plattform ASK einen Agenten macht: Er arbeitet in einem Ordner auf dem Laptop, führt Code aus, prüft seine Ergebnisse und kann jeden Auftrag rückgängig machen.</p>
     <dl class="facts-row">
-      <div><dt data-en="Context">Kontext</dt><dd data-en="Apprenticeship, AI team">Lehre, KI-Team</dd></div>
+      <div><dt data-en="Context">Kontext</dt><dd data-en="Apprenticeship">Lehre</dd></div>
       <div><dt data-en="School">Schule</dt><dd>Technische Fachschule Bern</dd></div>
       <div><dt>Status</dt><dd data-en="In development">In Entwicklung</dd></div>
-      <div><dt data-en="Tools">Werkzeuge</dt><dd>OpenWebUI, Tauri 2, Rust, React, Python, GitHub Actions</dd></div>
+      <div><dt data-en="Tools">Werkzeuge</dt><dd>Tauri 2, Rust, React, Python, GitHub Actions</dd></div>
     </dl>
   </div>
 
@@ -29,7 +29,7 @@
     <section aria-labelledby="s1">
       <div class="prose">
         <h2 id="s1" data-en="The starting point">Ausgangslage</h2>
-        <p data-en="ASK is the OpenWebUI instance that learners at the TF Bern use. I look after it in the AI team and drew its network plan: the DMZ and the Docker services inside it. In the browser, ASK can only chat. It can't open a folder, run a script or check whether its answer works.">ASK ist die OpenWebUI-Instanz, die die Lernenden der TF Bern nutzen. Ich betreue sie im KI-Team und habe ihren Netzwerkplan gezeichnet: die DMZ und die Docker-Dienste darin. Im Browser kann ASK nur chatten. Es kann keinen Ordner öffnen, kein Skript ausführen und nicht prüfen, ob seine Antwort funktioniert.</p>
+        <p data-en="ASK is the AI platform that learners at my training company use. In the browser, ASK can only chat. It can't open a folder, run a script or check whether its answer works.">ASK ist die KI-Plattform, die die Lernenden in meinem Lehrbetrieb nutzen. Im Browser kann ASK nur chatten. Es kann keinen Ordner öffnen, kein Skript ausführen und nicht prüfen, ob seine Antwort funktioniert.</p>
         <p data-en="Tools like Claude Code show what an agent can do when it works directly in the files. ASK Desktop brings that way of working to the school's own model, without the learners needing admin rights or a server of their own.">Werkzeuge wie Claude Code zeigen, was ein Agent kann, wenn er direkt in den Dateien arbeitet. ASK Desktop bringt diese Arbeitsweise zum eigenen Modell der Schule, ohne dass die Lernenden Admin-Rechte oder einen eigenen Server brauchen.</p>
       </div>
     </section>
@@ -39,7 +39,7 @@
       <div class="shots-2">
         <div class="prose">
           <ul>
-            <li data-en="You sign in once on the ASK page, also with the Microsoft account. After that the app talks to the model directly through ASK's API, streamed and with a list of tools.">Man meldet sich einmal auf der ASK-Seite an, auch über das Microsoft-Konto. Danach spricht die App das Modell direkt über die Schnittstelle von ASK an, gestreamt und mit einer Werkzeugliste.</li>
+            <li data-en="You sign in once. After that the app talks to the model directly through ASK's API, streamed and with a list of tools.">Man meldet sich einmal an. Danach spricht die App das Modell direkt über die Schnittstelle von ASK an, gestreamt und mit einer Werkzeugliste.</li>
             <li data-en="The app runs the tools itself: read, write and edit files, search, run commands, keep a task list. ASK only ever sees text, and the ASK server never reaches the laptop.">Die Werkzeuge führt die App selbst aus: Dateien lesen, schreiben und ändern, suchen, Befehle ausführen, eine Aufgabenliste führen. ASK sieht nur Text, und der ASK-Server erreicht den Laptop nie.</li>
             <li data-en="Commands run in a terminal server of its own, written in Rust, on 127.0.0.1 with low integrity level and a folder lock. The model can write in the chosen folder, not in the rest of the system.">Befehle laufen in einem eigenen Terminal-Server in Rust, auf 127.0.0.1 mit niedriger Integritätsstufe und Ordnersperre. Das Modell kann im gewählten Ordner schreiben, nicht im Rest des Systems.</li>
             <li data-en="Before every task the app saves the whole folder. Afterwards the chat shows what changed, with an undo button.">Vor jedem Auftrag sichert die App den ganzen Ordner. Danach zeigt der Chat, was sich geändert hat, mit einem Knopf zum Rückgängigmachen.</li>
@@ -56,17 +56,13 @@
           <figcaption data-en="How a task goes from the chat to the laptop and back.">So geht ein Auftrag vom Chat auf den Laptop und zurück.</figcaption>
         </figure>
       </div>
-      <figure class="shot detail">
-        <img src="../assets/img/ask-desktop-auftrag.webp" width="576" height="322" alt="ASK Desktop während eines Auftrags: Das Modell liest ein Word-Dokument, darunter seine Aufgabenliste mit vier Schritten und das Eingabefeld zum Nachsteuern" data-alt-en="ASK Desktop during a task: the model is reading a Word document, below it its task list with four steps and the input field for steering" data-sizes="(max-width: 640px) 100vw, 576px" loading="lazy">
-        <figcaption data-en="A task in progress. The model has planned four steps and is reading the document. While it works, you can steer it or stop it.">Ein laufender Auftrag. Das Modell hat vier Schritte geplant und liest gerade das Dokument. Während es arbeitet, kann man es nachsteuern oder stoppen.</figcaption>
-      </figure>
     </section>
 
     <section aria-labelledby="s3">
       <h2 id="s3" data-en="Challenges and solutions">Schwierigkeiten und Lösungen</h2>
       <div class="problem">
         <h3 data-en="The terminal had no folder lock">Das Terminal hatte keine Ordnersperre</h3>
-        <p data-en="The first version used open-terminal, the terminal server of OpenWebUI. In the test its file API accepted paths with .. and absolute paths, so the model could read C:\Windows\win.ini. It also listened on all networks by default.">Die erste Fassung nutzte open-terminal, den Terminal-Server von OpenWebUI. Im Test nahm seine Datei-Schnittstelle Pfade mit .. und absolute Pfade an, das Modell konnte also C:\Windows\win.ini lesen. Zudem hörte er standardmässig auf allen Netzwerken.</p>
+        <p data-en="The first version used an existing open source terminal server. In the test its file API accepted paths with .. and absolute paths, so the model could read C:\Windows\win.ini. It also listened on all networks by default.">Die erste Fassung nutzte einen vorhandenen Open-Source-Terminal-Server. Im Test nahm seine Datei-Schnittstelle Pfade mit .. und absolute Pfade an, das Modell konnte also C:\Windows\win.ini lesen. Zudem hörte er standardmässig auf allen Netzwerken.</p>
         <p class="fix" data-en="&lt;strong&gt;Solution:&lt;/strong&gt; A terminal server of its own in Rust with the same interface, bound to 127.0.0.1, with a folder lock in the file API. Commands run with low integrity level in a job object. If a folder can't be marked, the app refuses it instead of running without protection."><strong>Lösung:</strong> Ein eigener Terminal-Server in Rust mit derselben Schnittstelle, gebunden an 127.0.0.1, mit Ordnersperre in der Datei-Schnittstelle. Befehle laufen mit niedriger Integritätsstufe in einem Job-Objekt. Lässt sich ein Ordner nicht kennzeichnen, lehnt die App ihn ab, statt ohne Schutz zu laufen.</p>
       </div>
       <div class="problem">

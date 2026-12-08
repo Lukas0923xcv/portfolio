@@ -55,7 +55,7 @@
           <div class="text">
             <p data-en="A pfSense firewall splits the lab into three zones. Public services live in a DMZ that's cut off from everything else, internal tools stay in the lab network, and test machines get a sandbox of their own.">Eine pfSense-Firewall teilt das Lab in drei Zonen. Öffentliche Dienste laufen in einer DMZ, die vom Rest abgeschnitten ist, interne Tools bleiben im Lab-Netz, und Testmaschinen haben ihre eigene Sandbox.</p>
             <p data-en="Admin tools are never exposed directly. I reach them through Cloudflare Tunnels with multi-factor login, which also works from networks where a VPN isn't allowed.">Admin-Tools sind nie direkt erreichbar. Ich greife über Cloudflare Tunnels mit Mehrfaktor-Login darauf zu. Das funktioniert auch aus Netzen, in denen kein VPN erlaubt ist.</p>
-            <div class="stack">pfSense, pfBlockerNG, Proxmox VE, Cloudflare Tunnel</div>
+            <div class="stack">pfSense, Proxmox VE, Cloudflare Tunnel</div>
           </div>
           <figure class="figure">
             <div class="net">
@@ -117,7 +117,7 @@
           <div class="text">
             <p data-en="A request from the internet has to pass several checks before it reaches one of my apps. Each layer catches something different, so one mistake in one place doesn't open everything.">Eine Anfrage aus dem Internet muss mehrere Prüfungen bestehen, bevor sie eine meiner Apps erreicht. Jede Schicht fängt etwas anderes ab, ein Fehler an einer Stelle öffnet also nicht gleich alles.</p>
             <p data-en="Logins use passkeys or authenticator codes wherever I can set them up, including on the firewall, thanks to my own add-on.">Für Logins nutze ich Passkeys oder Authenticator-Codes, wo immer es geht. Dank meinem eigenen Add-on auch auf der Firewall.</p>
-            <div class="stack">pfBlockerNG, CrowdSec, Nginx Proxy Manager, Authentik, Cloudflare Access</div>
+            <div class="stack">CrowdSec, Nginx Proxy Manager, Authentik, Cloudflare Access</div>
           </div>
           <figure class="figure">
             <ol class="flow">

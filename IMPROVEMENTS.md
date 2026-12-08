@@ -119,7 +119,7 @@ only you have: a photo, a fact, access to the server or an account. `[ ] SERVER`
 - [ ] YOU: check that CrowdSec still shares with the Central API (`cscli capi status`). If you turned that off, delete the sentence about CrowdSec SAS in `src/pages/datenschutz.html`.
 - [ ] YOU: check how long nginx and Nginx Proxy Manager keep access logs (`/etc/logrotate.d/`). The page says "nach einigen Wochen"; put the real number in if you like.
 - [ ] YOU: if server-lukas.com is ever proxied through Cloudflare (orange cloud), Cloudflare must be named on the privacy page.
-- [ ] YOU: written OK from your Berufsbildner for what the site says about TF Bern systems (firewall cluster, ASK, network plan).
+- [x] TF Bern details trimmed (Dec 2026): no firewall vendor, CARP, AI team, OpenWebUI, network plan or class left on the site and CVs. [ ] YOU: written OK from your Berufsbildner for what is left (firewall operations, NetBox × EDA, ASK Desktop).
 - [x] Screenshots checked: hostnames are blurred; only the default username "admin" is visible.
 - [x] `server_tokens off` in the nginx config.
 
