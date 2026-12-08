@@ -27,8 +27,8 @@
       <div class="term-body">
         <p><span class="prompt" aria-hidden="true">$</span> traceroute lukas.dalloz</p>
         <div class="hops">
-          <span class="no">1</span><span data-en="training">ausbildung</span><span class="v">TF Bern · ICT · INF2025</span>
-          <span class="no">2</span><span data-en="work">arbeit</span><span class="v" data-en="AI team · platform · firewall">KI-Team · Plattform · Firewall</span>
+          <span class="no">1</span><span data-en="training">ausbildung</span><span class="v" data-en="TF Bern · Informatiker EFZ">TF Bern · Informatiker EFZ</span>
+          <span class="no">2</span><span data-en="work">arbeit</span><span class="v" data-en="network · platforms">Netzwerk · Plattformen</span>
           <span class="no">3</span><span>homelab</span><span class="v" data-en="proxmox-01 · 3 zones">proxmox-01 · 3 Zonen</span>
           <span class="no">4</span><span>automation</span><span class="v">NetBox → Ansible EDA</span>
           <span class="no">5</span><span>edge</span><span class="v">server-lukas.com</span>
@@ -41,8 +41,8 @@
 
   <div class="ticker" aria-hidden="true">
     <div class="ticker-track">
-      <span>Proxmox</span><span>pfSense</span><span>OPNsense</span><span>NetBox</span><span>Ansible EDA</span><span>TrueNAS</span><span>Authentik</span><span>CrowdSec</span><span>Tailscale</span><span>Cloudflare</span><span>Matrix</span><span>OpenWebUI</span><span>Docker</span>
-      <span>Proxmox</span><span>pfSense</span><span>OPNsense</span><span>NetBox</span><span>Ansible EDA</span><span>TrueNAS</span><span>Authentik</span><span>CrowdSec</span><span>Tailscale</span><span>Cloudflare</span><span>Matrix</span><span>OpenWebUI</span><span>Docker</span>
+      <span>Proxmox</span><span>pfSense</span><span>OPNsense</span><span>NetBox</span><span>Ansible EDA</span><span>TrueNAS</span><span>Authentik</span><span>CrowdSec</span><span>Tailscale</span><span>Cloudflare</span><span>Matrix</span><span>Docker</span>
+      <span>Proxmox</span><span>pfSense</span><span>OPNsense</span><span>NetBox</span><span>Ansible EDA</span><span>TrueNAS</span><span>Authentik</span><span>CrowdSec</span><span>Tailscale</span><span>Cloudflare</span><span>Matrix</span><span>Docker</span>
     </div>
   </div>
 
@@ -54,16 +54,14 @@
       </div>
       <div class="chips" role="group" aria-label="Projekte nach Bereich filtern" data-aria-en="Filter projects by area" hidden>
         <button class="chip" type="button" data-filter="all" aria-pressed="true" data-en="All">Alle</button>
-        <button class="chip" type="button" data-filter="net" aria-pressed="false" data-en="Network">Netzwerk</button>
         <button class="chip" type="button" data-filter="sec" aria-pressed="false" data-en="Security">Sicherheit</button>
-        <button class="chip" type="button" data-filter="auto" aria-pressed="false">Automation</button>
         <button class="chip" type="button" data-filter="plat" aria-pressed="false" data-en="Platform">Plattform</button>
         <button class="chip" type="button" data-filter="hw" aria-pressed="false">Hardware</button>
       </div>
     </div>
 
     <div class="routes">
-      <p class="routes-head"><span data-en="dest / project">dest / projekt</span><span data-count aria-live="polite" data-en="08 / 08 routes">08 / 08 routen</span></p>
+      <p class="routes-head"><span data-en="dest / project">dest / projekt</span><span data-count aria-live="polite" data-en="05 / 05 routes">05 / 05 routen</span></p>
       <ol class="prows">
         <li class="prow" data-cat="hw">
           <span class="no">01</span>
@@ -110,75 +108,30 @@
             <dl>
               <div><dt data-en="why">warum</dt><dd data-en="Started in 2025 out of curiosity, as a place to try things. Today family and friends use its services every day, so it has to be reliable.">Angefangen 2025 aus Interesse, als Ort zum Ausprobieren. Heute nutzen Familie und Freunde die Dienste täglich, darum muss es zuverlässig laufen.</dd></div>
               <div><dt data-en="how">umsetzung</dt><dd data-en="A Proxmox host with TrueNAS storage (four disks in RAIDZ1). Public services run in a separate DMZ behind a reverse proxy, Authentik and CrowdSec. Updates run through Ansible, Pulse watches everything, and backups go to storage daily and off-site, encrypted, every week.">Ein Proxmox-Host mit TrueNAS-Speicher (vier Disks im RAIDZ1). Öffentliche Dienste laufen in einer abgetrennten DMZ hinter Reverse Proxy, Authentik und CrowdSec. Updates laufen über Ansible, Pulse überwacht alles, Backups gehen täglich auf den Speicher und wöchentlich verschlüsselt ausser Haus.</dd></div>
-              <div><dt data-en="status">stand</dt><dd data-en="Running daily. Since November 2026 a dedicated OPNsense handles the firewall.">Täglich in Betrieb. Seit November 2026 übernimmt eine eigene OPNsense die Firewall.</dd></div>
+              <div><dt>firewall</dt><dd data-en="Since November 2026 a dedicated OPNsense replaces the virtual pfSense. LAN and DMZ arrive as VLANs over a trunk, and the gateways sit on a virtual IP so a second device for high availability can be added later.">Seit November 2026 ersetzt eine eigene OPNsense die virtuelle pfSense. LAN und DMZ kommen als VLANs über einen Trunk, die Gateways liegen auf einer virtuellen IP, damit später ein zweites Gerät für Hochverfügbarkeit dazukommen kann.</dd></div>
+              <div><dt data-en="status">stand</dt><dd data-en="Running daily. Next: a separate network for IoT devices that may only reach the internet.">Täglich in Betrieb. Als Nächstes: ein eigenes Netz für IoT-Geräte, das nur ins Internet darf.</dd></div>
             </dl>
             <p class="pcase"><a href="projekte/homelab.html" data-en="Read the full case study">Ganze Fallstudie lesen</a></p>
           </details>
         </li>
-        <li class="prow" data-cat="auto">
-          <span class="no">04</span>
-          <div><h3>NetBox × Ansible EDA</h3><p class="pstack">NetBox · Ansible EDA · Python</p></div>
-          <p class="pdesc" data-en="Webhooks from NetBox trigger a rulebook; Python scripts set switch ports and keep the inventory in sync.">Webhooks aus NetBox lösen ein Rulebook aus; Python-Skripte setzen Switch-Ports und synchronisieren das Inventar.</p>
-          <span class="pctx" data-en="Automation · apprenticeship">Automation · Lehre</span>
-          <span></span>
-          <details class="pmore">
-            <summary><span data-en="Details">Details</span><span class="vh">: NetBox × Ansible EDA</span></summary>
-            <dl>
-              <div><dt data-en="goal">ziel</dt><dd data-en="Whatever changes in NetBox should reach the switches without manual work, and NetBox should stay accurate.">Was in NetBox geändert wird, soll ohne Handarbeit auf den Switches ankommen, und NetBox soll stimmen.</dd></div>
-              <div><dt data-en="how">umsetzung</dt><dd data-en="A webhook from NetBox starts a rulebook in Ansible Event-Driven Automation. It calls Python scripts that change the switch port and reconcile the inventory.">Ein Webhook aus NetBox startet ein Rulebook in Ansible Event-Driven Automation. Das ruft Python-Skripte auf, die den Switch-Port anpassen und das Inventar abgleichen.</dd></div>
-              <div><dt data-en="context">rahmen</dt><dd data-en="A project in my apprenticeship. Because it concerns the school's network, I only describe it briefly here.">Projekt in meiner Lehre. Weil es das Netz der Schule betrifft, beschreibe ich es hier nur kurz.</dd></div>
-            </dl>
-          </details>
-        </li>
-        <li class="prow" data-cat="net">
-          <span class="no">05</span>
-          <div><h3 data-en="Firewall cluster">Firewall-Cluster</h3><p class="pstack">pfSense Plus · CARP</p></div>
-          <p class="pdesc" data-en="Looking after a high-availability pair of pfSense Plus firewalls: if one fails, the other takes over.">Betreuung eines hochverfügbaren pfSense-Plus-Clusters: Fällt eine Firewall aus, übernimmt die andere.</p>
-          <span class="pctx" data-en="Network · apprenticeship">Netzwerk · Lehre</span>
-          <span></span>
-          <details class="pmore">
-            <summary><span data-en="Details">Details</span><span class="vh" data-en=": Firewall cluster">: Firewall-Cluster</span></summary>
-            <dl>
-              <div><dt data-en="how">umsetzung</dt><dd data-en="Two pfSense Plus firewalls that share one address through CARP. I look after them day to day: rules, updates and checking that failover works cleanly.">Zwei pfSense-Plus-Firewalls, die über CARP eine gemeinsame Adresse teilen. Ich betreue sie im Alltag: Regeln, Updates und das Prüfen, ob die Übernahme im Fehlerfall sauber klappt.</dd></div>
-              <div><dt data-en="context">rahmen</dt><dd data-en="Part of my apprenticeship at the TF Bern. Because it is the school's network, I only describe it briefly here.">Teil meiner Lehre an der TF Bern. Weil es das Netz der Schule ist, beschreibe ich es hier nur kurz.</dd></div>
-            </dl>
-          </details>
-        </li>
-        <li class="prow" data-cat="net">
-          <span class="no">06</span>
-          <div><h3 data-en="OPNsense firewall">OPNsense-Firewall</h3><p class="pstack">OPNsense · VLAN · DMZ</p></div>
-          <p class="pdesc" data-en="A dedicated OPNsense for the homelab with separate networks for LAN and DMZ. Replaced the virtual pfSense in November 2026.">Eigene OPNsense fürs Homelab mit getrennten Netzen für LAN und DMZ. Hat im November 2026 die virtuelle pfSense abgelöst.</p>
-          <span class="pctx" data-en="Network · personal">Netzwerk · privat</span>
-          <span></span>
-          <details class="pmore">
-            <summary><span data-en="Details">Details</span><span class="vh" data-en=": OPNsense firewall">: OPNsense-Firewall</span></summary>
-            <dl>
-              <div><dt data-en="why">warum</dt><dd data-en="Until now the firewall ran as a virtual pfSense on the Proxmox host. Now a dedicated OPNsense does the job.">Bisher lief die Firewall als virtuelle pfSense auf dem Proxmox-Host. Jetzt übernimmt eine eigene OPNsense diese Aufgabe.</dd></div>
-              <div><dt data-en="how">umsetzung</dt><dd data-en="LAN and DMZ arrive as VLANs over a trunk, and the existing subnets stayed the same so the move needed no changes to the services. The gateways sit on a virtual IP from the start, so a second device for high availability can be added later.">LAN und DMZ kommen als VLANs über einen Trunk, die bisherigen Subnetze blieben gleich, damit der Umzug ohne Umbau der Dienste ging. Die Gateways liegen von Anfang an auf einer virtuellen IP, damit später ein zweites Gerät für Hochverfügbarkeit dazukommen kann.</dd></div>
-              <div><dt data-en="status">stand</dt><dd data-en="Since November 2026 the whole network runs through the OPNsense, the pfSense is switched off.">Seit November 2026 läuft das ganze Netz über die OPNsense, die pfSense ist abgeschaltet.</dd></div>
-              <div><dt data-en="next">als nächstes</dt><dd data-en="A second factor for the web interface, and a separate network for IoT devices that may only reach the internet.">Ein zweiter Faktor für das Web-Interface und ein eigenes Netz für IoT-Geräte, das nur ins Internet darf.</dd></div>
-            </dl>
-          </details>
-        </li>
         <li class="prow" data-cat="plat">
-          <span class="no">07</span>
-          <div><h3><a href="projekte/ask-desktop.html" data-en="AI platform and ASK Desktop">KI-Plattform und ASK Desktop</a></h3><p class="pstack">OpenWebUI · Tauri · Rust · React</p></div>
-          <p class="pdesc" data-en="Running the AI platform of the AI team at the TF Bern, and building ASK Desktop: an agent app on top of it that works on files on the laptop by itself.">Betrieb der KI-Plattform des KI-Teams der TF Bern, und darauf aufbauend ASK Desktop: eine Agent-App, die selbständig mit Dateien auf dem Laptop arbeitet.</p>
+          <span class="no">04</span>
+          <div><h3><a href="projekte/ask-desktop.html">ASK Desktop</a></h3><p class="pstack">Tauri · Rust · React</p></div>
+          <p class="pdesc" data-en="An agent app that uses the language model of my training company and works on files on the laptop by itself.">Eine Agent-App, die mit dem Sprachmodell meines Lehrbetriebs selbständig mit Dateien auf dem Laptop arbeitet.</p>
           <span class="pctx" data-en="Platform · apprenticeship">Plattform · Lehre</span>
           <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
           <details class="pmore">
-            <summary><span data-en="Details">Details</span><span class="vh" data-en=": AI platform and ASK Desktop">: KI-Plattform und ASK Desktop</span></summary>
+            <summary><span data-en="Details">Details</span><span class="vh">: ASK Desktop</span></summary>
             <dl>
-              <div><dt data-en="platform">plattform</dt><dd data-en="I look after ASK, the OpenWebUI-based AI platform used by the ICT department. I also drew the system's network plan in Visio on the school's template, showing the DMZ and the Docker services inside it.">Ich betreue ASK, die KI-Plattform auf Basis von OpenWebUI, die die Berufsgruppe ICT nutzt. Dazu habe ich den Netzwerkplan des Systems gezeichnet, in Visio nach der Vorlage der Schule, mit der DMZ und den Docker-Diensten darin.</dd></div>
               <div><dt data-en="harness">harness</dt><dd data-en="ASK Desktop is a Windows app in the style of a terminal agent: you describe a task, and the model reads and writes files, runs Python and checks its results in a folder on the laptop. The tools run in a local sandbox with low integrity level and a folder lock, and every task can be undone.">ASK Desktop ist eine Windows-App im Stil eines Terminal-Agenten: Man beschreibt einen Auftrag, und das Modell liest und schreibt Dateien, führt Python aus und prüft seine Ergebnisse in einem Ordner auf dem Laptop. Die Werkzeuge laufen in einer lokalen Sandbox mit niedriger Integritätsstufe und Ordnersperre, jeder Auftrag lässt sich rückgängig machen.</dd></div>
               <div><dt data-en="status">stand</dt><dd data-en="In development. New versions are built and published by GitHub Actions, and installed apps update themselves.">In Entwicklung. Neue Versionen baut und veröffentlicht GitHub Actions, installierte Apps aktualisieren sich selbst.</dd></div>
-              <div><dt data-en="context">rahmen</dt><dd data-en="Part of my apprenticeship in the AI team. The school's internals stay out of this page.">Teil meiner Lehre im KI-Team. Interna der Schule bleiben hier aussen vor.</dd></div>
+              <div><dt data-en="context">rahmen</dt><dd data-en="A project in my apprenticeship. How the platform behind it is set up stays out of this page.">Projekt aus meiner Lehre. Wie die Plattform dahinter aufgebaut ist, beschreibe ich hier nicht.</dd></div>
             </dl>
             <p class="pcase"><a href="projekte/ask-desktop.html" data-en="Read the full case study">Ganze Fallstudie lesen</a></p>
           </details>
         </li>
         <li class="prow" data-cat="plat">
-          <span class="no">08</span>
+          <span class="no">05</span>
           <div><h3><a href="projekte/messenger.html" data-en="Self-hosted messenger">Eigener Messenger</a></h3><p class="pstack">Matrix Synapse · Element</p></div>
           <p class="pdesc" data-en="My own chat server, from planning and the test concept to documentation and test report.">Ein eigener Chat-Server, von der Planung über das Testkonzept bis zu Dokumentation und Testprotokoll.</p>
           <span class="pctx" data-en="Platform · school">Plattform · Schule</span>
@@ -226,12 +179,12 @@
     <h2 class="h-sec" id="stack-h" data-en="What I work with">Womit ich arbeite</h2>
     <div class="bento-wrap">
       <div class="bento">
-        <div class="tile big s4"><h3 data-en="layer 3 · network &amp; security">layer 3 · netzwerk &amp; sicherheit</h3><p>pfSense · OPNsense · CARP · VLANs · DMZ · Authentik · CrowdSec</p></div>
+        <div class="tile big s4"><h3 data-en="layer 3 · network &amp; security">layer 3 · netzwerk &amp; sicherheit</h3><p>pfSense · OPNsense · VLANs · DMZ · Authentik · CrowdSec</p></div>
         <div class="tile big accent s2"><h3>automation</h3><p>NetBox<br>Ansible EDA<br>Python</p></div>
         <div class="tile s2"><h3>compute</h3><p>Proxmox<br>Docker · LXC</p></div>
         <div class="tile s2"><h3>storage</h3><p>TrueNAS · ZFS<br>immich</p></div>
         <div class="tile s2"><h3 data-en="edge &amp; access">edge &amp; zugang</h3><p>Cloudflare<br>Tailscale<br>Nginx Proxy Manager</p></div>
-        <div class="tile open s3"><h3 data-en="platforms">plattformen</h3><p>OpenWebUI · Matrix Synapse · Element</p></div>
+        <div class="tile open s3"><h3 data-en="platforms">plattformen</h3><p>Matrix Synapse · Element</p></div>
         <div class="tile open s3"><h3>hardware</h3><p>ESP32 · LilyGO · LTE</p></div>
         <div class="tile open wide s6"><h3 data-en="code, with AI">code, mit ki</h3><p>PHP · C++ (Arduino) · Flutter · HTML/CSS</p><p class="note" data-en="I'm not an application developer. When a project needs code, I write it with AI: I decide what the solution has to do, check and test the result, and run it myself.">Ich bin kein Applikationsentwickler. Braucht ein Projekt Code, schreibe ich ihn mit KI: Ich lege fest, was die Lösung können muss, prüfe und teste das Ergebnis und betreibe es selbst.</p></div>
       </div>
@@ -249,14 +202,13 @@
       </div>
       <div class="about-text">
         <h2 class="h-sec" id="about-h" data-en="Hi, I'm Lukas.">Hallo, ich bin Lukas.</h2>
-        <p class="lead" data-en="I'm doing my apprenticeship as an Informatiker EFZ in platform development at the Technische Fachschule Bern (class INF2025), where I work in the AI team of the ICT department.">Ich mache meine Lehre als Informatiker EFZ, Fachrichtung Plattformentwicklung, an der Technischen Fachschule Bern (Klasse INF2025) und arbeite dort im KI-Team der Berufsgruppe ICT.</p>
+        <p class="lead" data-en="I'm doing my apprenticeship as an Informatiker EFZ in platform development at the Technische Fachschule Bern.">Ich mache meine Lehre als Informatiker EFZ, Fachrichtung Plattformentwicklung, an der Technischen Fachschule Bern.</p>
         <p data-en="Since 2025 I've run a homelab at home. There I try out what my training doesn't cover yet, and automate whatever annoys me. Most of what I know about running services, I learned by breaking it and fixing it again.">Seit 2025 betreibe ich zu Hause ein Homelab. Dort probiere ich aus, was in der Ausbildung noch nicht vorkommt, und automatisiere, was mich nervt. Das meiste, was ich über den Betrieb von Diensten weiss, habe ich gelernt, indem ich es kaputt gemacht und wieder repariert habe.</p>
         <p data-en="In my free time I like playing GeoGuessr, mostly duos and classic 25k rounds.">In meiner Freizeit spiele ich gerne GeoGuessr, meistens Duos und klassische 25k-Runden.</p>
         <!--opt:geoguessr_detail-->
         <dl class="kv">
           <div><dt data-en="based in">ort</dt><dd data-en="Switzerland">Schweiz</dd></div>
-          <div><dt data-en="apprenticeship">lehre</dt><dd>Informatiker EFZ · INF2025</dd></div>
-          <div><dt>team</dt><dd data-en="AI team ICT">KI-Team ICT</dd></div>
+          <div><dt data-en="apprenticeship">lehre</dt><dd data-en="Informatiker EFZ · platform development">Informatiker EFZ · Plattformentwicklung</dd></div>
           <div><dt data-en="finish">abschluss</dt><dd data-en="expected 2029">voraussichtlich 2029</dd></div>
           <div><dt data-en="languages">sprachen</dt><dd data-en="German, English">Deutsch, Englisch</dd></div>
           <div><dt data-en="cv">lebenslauf</dt><dd><a href="/cv/lebenslauf-lukas-dalloz.pdf" hreflang="de">DE (PDF)</a> · <a href="/cv/cv-lukas-dalloz-en.pdf" hreflang="en">EN (PDF)</a></dd></div>
